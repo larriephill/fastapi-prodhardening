@@ -219,9 +219,6 @@ The monitoring system successfully detected the instability and raised an alert,
 ---
 
 ## CI Guardrail (GitHub Actions)
-<img width="1914" height="691" alt="image" src="https://github.com/user-attachments/assets/28128c51-36e4-464a-bb2b-b2e32486c6f1" />
-
-
 A GitHub Actions pipeline validates Kubernetes manifests before merge.
 
 The Python script checks for:
