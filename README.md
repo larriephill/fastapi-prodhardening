@@ -179,24 +179,14 @@ This alert was validated by intentionally triggering a CrashLoopBackOff scenario
 
 To validate the reliability monitoring and alerting system, a failure scenario was intentionally introduced.
 
-The FastAPI container was configured with an invalid command to trigger a CrashLoopBackOff.
-
-
-## Failure Simulation and Alert Validation
-
-A failure scenario was intentionally introduced to verify that the monitoring and reliability safeguards work correctly.
-
-### Failure Simulation
-
 The FastAPI deployment was patched to run a command that intentionally crashes the container.
 <img width="1113" height="523" alt="image" src="https://github.com/user-attachments/assets/5a596e84-9022-4854-b446-2a4d77af713b" />
 
-```bash
 kubectl patch deployment fastapi -n fastapi-prod --type='json' \
 -p='[
 {"op":"add","path":"/spec/template/spec/containers/0/command","value":["/bin/sh","-c","echo failing; sleep 5; exit 1"]}
 ]'
-
+ 
 ### Observed Behavior
 
 Kubernetes restarted the container multiple times.
@@ -206,13 +196,14 @@ kubectl get pods -n fastapi-prod
 STATUS: CrashLoopBackOff
 
 ### Alert Trigger
+<img width="1913" height="996" alt="image" src="https://github.com/user-attachments/assets/728cfa4a-7f9a-446c-8627-785b382b2254" />
 
 Prometheus detected repeated container restarts and triggered the alert:
 
 increase(kube_pod_container_status_restarts_total{container="fastapi",namespace="fastapi-prod"}[10m]) >= 2
 
 ### Result
-
+<img width="1094" height="295" alt="image" src="https://github.com/user-attachments/assets/c8879857-1178-4485-90ec-4472d3dbcd45" />
 
 The monitoring system successfully detected the instability and raised an alert, demonstrating that the system can detect unhealthy deployments automatically.
 
@@ -231,6 +222,7 @@ The Python script checks for:
 - memory limits
 
 If any requirement is missing, the pipeline fails.
+<img width="1904" height="678" alt="image" src="https://github.com/user-attachments/assets/756a6881-8a0a-4e50-9998-dcedd033338c" />
 
 This prevents unsafe configuration changes.
 
