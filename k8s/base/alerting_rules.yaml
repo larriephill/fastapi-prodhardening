@@ -1,0 +1,14 @@
+groups:
+  - name: fastapi-prod.rules
+    rules:
+      - alert: FastAPIPodRestarting
+        expr: increase(kube_pod_container_status_restarts_total{namespace="fastapi-prod",container="fastapi"}[10m]) >= 2
+        for: 5m
+        labels:
+          severity: warning
+          service: fastapi
+        annotations:
+          summary: FastAPI pod is restarting repeatedly
+          description: |
+            The FastAPI container in namespace fastapi-prod restarted at least twice in the last 10 minutes.
+            This usually indicates a bad rollout, a failing probe, or application instability.

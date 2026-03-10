@@ -1,0 +1,32 @@
+name: Kubernetes Hardening Check
+
+on:
+  push:
+    paths:
+      - "k8s/base/**"
+      - "scripts/check_k8s_hardening.py"
+      - ".github/workflows/k8s-hardening-check.yml"
+  pull_request:
+    paths:
+      - "k8s/base/**"
+      - "scripts/check_k8s_hardening.py"
+      - ".github/workflows/k8s-hardening-check.yml"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install PyYAML
+        run: pip install pyyaml
+
+      - name: Run hardening checks
+        run: python scripts/check_k8s_hardening.py k8s/base/deployment.yaml
